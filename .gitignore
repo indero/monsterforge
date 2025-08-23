@@ -69,3 +69,8 @@ venv
 *pycache*
 dndtools/settings_secret.py
 db.sqlite3
+
+# Secrets
+.env
+.env.*
+!.env.template

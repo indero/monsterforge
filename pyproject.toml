@@ -1,19 +1,25 @@
 [project]
-name = ""
+name = "MonsterForge"
 version = "0.0.1"
+requires-python = ">=3.12"
 dependencies = [
-    "django==3.2.20",
+    "django==5.2.5",
     "django-constrainedfilefield==5.0.0",
-    "django-widget-tweaks==1.4.12",
+    "django-widget-tweaks==1.5.0",
     "fake-useragent==1.1.3",
-    "opencv-python-headless==4.8.0.74",
-    "pillow==9.5.0",
+    "opencv-python-headless==4.12.0.88",
+    "pillow==11.3.0",
     "sortedcontainers==2.4.0",
-    "psycopg2-binary==2.9.6",
+    "psycopg2-binary==2.9.10",
     "gunicorn==21.1.0",
     "requests==2.31.0",
     "django-plausible==0.5.0",
+    "python-decouple>=3.8",
+    "greedypacker",
 ]
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+greedypacker = { url = "https://github.com/ssbothwell/greedypacker/archive/f7219917d7b84ad59ee4ed1ab8019cccf4ca3b83.zip" }
