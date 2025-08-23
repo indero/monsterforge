@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/2.0/ref/settings/
 """
 import os
 from django.contrib.messages import constants as messages
+from decouple import config
 
 # import secret settings
 from .settings_secret import *
@@ -26,10 +27,7 @@ SITE_ID = 1
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-if os.getenv('PRODUCTION', False) == "True":
-    DEBUG = False
-else:
-    DEBUG = True
+DEBUG = config('DJANGO_DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = ['*']
 
@@ -90,15 +88,15 @@ WSGI_APPLICATION = 'dndtools.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/2.0/ref/settings/#databases
-if os.getenv('PRODUCTION', False) == "True":
+if config('DJANGO_ENV', default="development") == "production":
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME': 'postgres',
-            'USER': 'postgres',
-            'PASSWORD': 'postgres',
-            'HOST': 'db',
-            'PORT': '5432',
+            'NAME': config('POSTGRES_DB', default="postgres"),
+            'USER': config('POSTGRES_USER', default="postgres"),
+            'PASSWORD': config('POSTGRES_PASSWORD', default="postgres"),
+            'HOST': config('POSTGRES_HOST', default="db"),
+            'PORT': config('POSTGRES_PORT', default="5432"),
         }
     }
 else:

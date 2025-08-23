@@ -67,7 +67,6 @@ venv
 .venv
 .vscode
 *pycache*
-dndtools/settings_secret.py
 db.sqlite3
 
 # Secrets
