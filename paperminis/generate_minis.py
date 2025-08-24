@@ -273,7 +273,9 @@ class MiniBuilder:
                 # print(font_height)
                 unicode_font = ImageFont.truetype("paperminis/DejaVuSans.ttf", font_height)
                 font_height = round(font_height - 2, 2)
-                textsize = unicode_font.getsize(text)
+                left, top, right, bottom = unicode_font.getbbox(text)
+                tw, th = right - left, bottom - top
+                textsize= (tw, th)
                 im_w, im_h = n_img_pil.size
                 x_margin = im_w - textsize[0]
                 y_margin = im_h - textsize[1]
