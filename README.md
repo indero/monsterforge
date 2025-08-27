@@ -1,5 +1,4 @@
 # Monsterforge
-
 ## Features
 
 You can find an overview and how to use video on the website.
@@ -16,6 +15,59 @@ You can find an overview and how to use video on the website.
 * The height of the minis can be dynamically adjusted, based on creature size and source image
 * You can adjust the brightness of the mini's backside to create a silhouette effect
 * The minis are nicely arranged on a sheet in a way to minimize wasted space
+
+## Installation
+
+```shell
+uv install
+```
+
+## Usage
+
+## Development
+### Prerequisites
+* openssl (`brew install openssl`)
+* uv
+
+```shell
+uv install
+cp .env.template .env
+```
+Add your secret key to the .env file or create an environemt variable.
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+# Create the dev admin (admin@example.com, admin)
+DJANGO_ENV=development python manage.py create_dev_superuser
+# Create the dev test-user (john@example.com, john)
+DJANGO_ENV=development python manage.py create_dev_testuser
+python manage.py runserver 8080
+```
+
+### Tipps
+Generate a secret key:
+```shell
+python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
+```
+
+Manually add a User:
+```python
+python manage.py shell
+>>> from django.contrib.auth import get_user_model
+>>> User = get_user_model()
+>>> user = User.objects.create_user(
+...     email="<some_email>",
+...     password="<some_pw>",
+... )
+>>> user.save()
+```
+
+### Upgrade Packages
+Upgrade Django:
+```
+git ls-files -z -- '*.py' | xargs -0r uvx django-upgrade --target-version <New Django Version>
+```
 
 ## About the project
 
